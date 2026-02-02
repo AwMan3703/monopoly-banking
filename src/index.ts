@@ -1,8 +1,8 @@
 import { serve } from "bun";
 import index from "./index.html";
-import { GameRoom, User } from "@/classes.ts";
 import * as gameManager from "./gameManager.ts";
-import {userLogin} from "./gameManager.ts";
+import {getUser, isValidSessionToken, userLogin} from "./gameManager.ts";
+import {webSocketMessage, type WebSocketMetaData} from "@/websocketManager.ts";
 
 const server = serve({
 	routes: {
@@ -46,15 +46,34 @@ const server = serve({
 
 		"/api/users/ws": {
 			async GET(req) {
+				const { sessionToken } = await req.json();
+				if (!sessionToken || !isValidSessionToken(sessionToken)) return Response.json({
+					message: "Missing or invalid session token!"
+				}, { status: 401 })
+
 				// upgrade the request to a WebSocket
-				if (server.upgrade(req)) { return; }
-				return new Response("Upgrade failed", { status: 500 });
+				const success = server.upgrade(req, { data: { owner: getUser(sessionToken)! } })
+				console.log(success)
+
+				if (success) {
+					return;
+				} else {
+					return Response.json({
+						message: "Upgrade failed!",
+					}, { status: 500 });
+				}
 			}
 		},
 	},
 
 	websocket: {
-		message(ws, message) {},
+		sendPings: true,
+		data: {} as WebSocketMetaData,
+
+		message: (ws, message) => {
+			const response = webSocketMessage(ws, message)
+			ws.send(response)
+		},
 	},
 
 	development: process.env.NODE_ENV !== "production" && {

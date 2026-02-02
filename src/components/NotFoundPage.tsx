@@ -2,6 +2,8 @@ import "../css/index.css"
 
 export default function NotFoundPage() {
 	return (
-		<h1>Page not found</h1>
+		<div className="app-page">
+			<h3 className={"text-secondary"}>Page not found!</h3>
+		</div>
 	)
 }

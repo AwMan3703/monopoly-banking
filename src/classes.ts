@@ -5,12 +5,14 @@ export class User {
 	name: string;
 	password_hash: string;
 	session_token?: crypto.UUID;
-	websocket?: WebSocket;
+
+	cash: number
 
 	constructor(name: string, password: string) {
 		this.id = crypto.randomUUID();
 		this.name = name;
 		this.password_hash = Bun.password.hashSync(password);
+		this.cash = 0
 	}
 
 	isPasswordCorrect(candidate: string) {
@@ -26,10 +28,12 @@ export class User {
 export class GameRoom {
 	id: crypto.UUID;
 	password_hash: string | null;
+	admin: User;
 	players: User[];
 
-	constructor() {
+	constructor(admin: User) {
 		this.id = crypto.randomUUID();
+		this.admin = admin;
 		this.players = [];
 		this.password_hash = null;
 	}
