@@ -4,15 +4,14 @@ export class User {
 	id: crypto.UUID;
 	name: string;
 	password_hash: string;
+	avatar_url: URL | null = null;
 	session_token?: crypto.UUID;
-
-	cash: number
+	cash: number = 0;
 
 	constructor(name: string, password: string) {
 		this.id = crypto.randomUUID();
 		this.name = name;
 		this.password_hash = Bun.password.hashSync(password);
-		this.cash = 0
 	}
 
 	isPasswordCorrect(candidate: string) {
@@ -27,14 +26,31 @@ export class User {
 
 export class GameRoom {
 	id: crypto.UUID;
-	password_hash: string | null;
+	shortId: string;
+	password_hash: string | null = null;
 	admin: User;
-	players: User[];
+	players: User[] = [];
+	transactions: Transaction[] = [];
 
 	constructor(admin: User) {
 		this.id = crypto.randomUUID();
+		this.shortId = crypto.randomUUID().replace("-","").slice(0,6);
 		this.admin = admin;
-		this.players = [];
-		this.password_hash = null;
+	}
+}
+
+export class Transaction {
+	id: crypto.UUID;
+	initiator: User;
+	recipient: User;
+	amount: number;
+	timestamp: Date;
+
+	constructor(initiator: User, recipient: User, amount: number, timestamp: Date = new Date()) {
+		this.id = crypto.randomUUID();
+		this.initiator = initiator;
+		this.recipient = recipient;
+		this.amount = amount;
+		this.timestamp = timestamp;
 	}
 }

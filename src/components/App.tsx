@@ -1,4 +1,4 @@
-import "../css/index.css";
+import "@/css/index.css";
 import {useEffect, useState} from "react";
 import HomePage from "@/components/HomePage.tsx";
 import ProfilePage from "@/components/ProfilePage.tsx";

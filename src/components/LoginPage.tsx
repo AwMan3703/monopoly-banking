@@ -1,4 +1,4 @@
-import "../css/index.css"
+import "@/css/index.css"
 import {useState, useEffect} from "react";
 
 function Form({type}: {type: "signup" | "login"}) {

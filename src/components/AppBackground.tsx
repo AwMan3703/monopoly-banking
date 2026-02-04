@@ -1,4 +1,4 @@
-import "../css/index.css"
+import "@/css/index.css"
 
 const generateBlobs = (count = 5 + Math.random() * 5) => {
     const blobs = [];
@@ -11,6 +11,7 @@ const generateBlobs = (count = 5 + Math.random() * 5) => {
         '#705dff'
     ];
     const offset = () => (Math.random() * 150) - 50
+    const corner = () => Math.random() * 100
     for (let i = 0; i < count; i++) {
         const size = 50 + Math.random() * 600
         blobs.push({
@@ -18,6 +19,7 @@ const generateBlobs = (count = 5 + Math.random() * 5) => {
             left: `${offset()}%`,
             top: `${offset()}%`,
             size: `${size}px`,
+            corners: [corner(), corner(), corner(), corner()],
             backgroundColor: colors[Math.floor(Math.random() * colors.length)],
         });
     }
@@ -37,7 +39,11 @@ export default function AppBackground() {
                         top: blob.top,
                         width: blob.size,
                         height: blob.size,
-                        backgroundColor: blob.backgroundColor
+                        backgroundColor: blob.backgroundColor,
+                        borderTopLeftRadius: `${blob.corners[0]}%`,
+                        borderTopRightRadius: `${blob.corners[1]}%`,
+                        borderBottomLeftRadius: `${blob.corners[2]}%`,
+                        borderBottomRightRadius: `${blob.corners[3]}%`
                     }}
                 ></li>
             ))
